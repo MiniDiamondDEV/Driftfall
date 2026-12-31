@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://us-central1-minidiamond-34d40.cloudfunctions.net https://timeapi.io https://worldtimeapi.org https://en.wikipedia.org; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Driftfall</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="styles/fonts.css" />
+    <link rel="stylesheet" href="styles/lobby.css" />
+    <link rel="stylesheet" href="styles/match.css" />
+    <link rel="stylesheet" href="styles/menus.css" />
+    <link rel="stylesheet" href="styles/hud.css" />
+    <link rel="stylesheet" href="styles/sunset.css" />
+
+    <link rel="stylesheet" href="styles/touch.css" />
+    <link rel="stylesheet" href="styles/frontier.css" />
+    <link rel="stylesheet" href="styles/zero.css" />
+    <link rel="stylesheet" href="styles/beacon.css" />
+    <link rel="stylesheet" href="styles/setup.css" />
+    <link rel="stylesheet" href="styles/trails.css" />
+    <link rel="stylesheet" href="styles/atlas.css" />
+    <link rel="stylesheet" href="styles/loadout.css" />
+    <link rel="stylesheet" href="styles/season.css" />
+    <link rel="stylesheet" href="styles/flight.css" />
+    <link rel="stylesheet" href="styles/events.css" />
+  </head>
+  <body class="starting">
+    <div id="crew" hidden></div>
+    <section id="intro"><small style="position:absolute;bottom:6%;letter-spacing:.18em;color:white">MADE BY MINIDIAMOND</small>
+      <small><span class="betaFlag">BETA</span> SEASON 01 &nbsp; / &nbsp; SUNSET ATOLL</small><strong>DRIFTFALL</strong
+      ><button id="enter" disabled>ENTER LOBBY &nbsp; »</button>
+    </section>
+    <div id="unsupported">
+      Driftfall requires a widescreen PC<br />1280 × 720 or larger • Keyboard and mouse<br />Try full
+      screen with F11
+    </div>
+
+    <div class="sky" aria-hidden="true"></div>
+
+    <main class="app" hidden inert>
+      <header>
+        <div class="identity">
+          <button id="profile" aria-label="Account">
+            <canvas class="face" width="156" height="156"></canvas></button
+          ><button id="quick" aria-label="Menu"></button>
+          <h1><i></i>DRIFTFALL</h1>
+        </div>
+        <div class="wallet"><a href="account.html" id="pilotAccount" style="color:white;padding:8px;background:#082956">Sign in</a>
+          <button class="chip" id="social" aria-label="Friends"></button
+          ><button class="chip" id="sound"></button
+          ><button class="chip" id="shards" aria-label="Shard shop" data-tab="shop"></button>
+        </div>
+      </header>
+      <nav aria-label="Main menu">
+        <button data-tab="home">Home</button><button data-tab="locker">Locker</button
+        ><button data-tab="quests">Missions</button><button data-tab="pass">Flight pass</button><button data-tab="career">Career</button><button data-tab="shop">Shop</button
+        ><button data-tab="settings">Settings</button>
+      <button id="eventHub" aria-label="Weekly events" title="Weekly events"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 26Q14 17 12 11M12 11l-9 3m10-4L6 4m9 6 1-9m1 10 7-6m-7 8 9 1m-11 1 4 7M23 23h8m-4-4v8"/></svg></button></nav>
+      <div class="view">
+        <div id="lvl"></div>
+        <section class="page" id="home">
+          <div class="season">
+            <small>SEASON &nbsp; 01</small><strong>Sunset<br />Atoll</strong><span>Battle Royale</span>
+
+          </div>
+          <button type="button" data-news>News &nbsp; / &nbsp; Season 01</button>
+          <div class="stage" id="me"></div>
+          <aside>
+            <div class="card" id="missions"></div>
+            <div class="playlist">
+              <small>01 &nbsp; / &nbsp; SUNSET ATOLL</small><strong>Zero Build</strong
+              ><span>Simulation · Local bots<br />Online multiplayer coming soon</span>
+            </div>
+
+            <button id="drop">DROP IN &nbsp; »</button
+            ><button id="practice" aria-haspopup="dialog">Change mode &nbsp; ⇄</button>
+            <p id="status" aria-live="polite"></p>
+          </aside>
+        </section>
+        <section class="page" id="locker"></section>
+        <section class="page" id="quests"></section>
+        <section class="page" id="pass"></section>
+        <section class="page" id="career" aria-label="Career"></section>
+        <section class="page" id="shop"></section>
+        <section class="page" id="settings"></section>
+      </div>
+      <footer id="flightKeys"></footer>
+    </main>
+    <div id="modal" hidden></div>
+    <script src="vendor/three.min.js"></script>
+    <script src="assets/kit.js"></script>
+    <script src="assets/regalia.js"></script>
+    <script src="assets/silk.js"></script>
+    <script src="game/affa0ad1a20a6f47.js"></script>
+    <script src="assets/frost.js"></script>
+    <script src="game/0c28647d70ab5f15.js"></script>
+    <script src="assets/warfare.js"></script>
+    <script src="game/a70eb2c36831aa92.js"></script>
+    <script src="assets/trails.js"></script>
+    <script src="assets/supplies.js"></script>
+    <script src="game/e10df37e971942e7.js"></script>
+    </body>
+</html>

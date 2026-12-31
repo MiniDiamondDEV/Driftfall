@@ -1,0 +1,145 @@
+.wallet #shards{width:auto;min-width:56px;padding:0 10px;gap:6px;font:800 18px var(--display)}
+#shards svg{width:24px}
+.app #lvl{background:none;padding:0;display:block;min-width:0}
+body:not([data-page=home]) .app #lvl{display:none}
+.homeRank{display:flex;align-items:center;position:relative;pointer-events:auto;gap:10px;transform:rotate(1deg);background:linear-gradient(120deg,#111b53,#06265eea);color:white;padding:5px 18px 5px 6px;border-right:5px solid #3af0ec}
+.homeRank svg{width:54px;fill:none;stroke:#394f89;stroke-width:6;transform:rotate(-90deg)}
+.homeRank circle+circle{stroke:#57ffdc;stroke-linecap:round;animation:rankDraw .8s ease-out}
+@keyframes rankDraw{from{stroke-dasharray:0 100}}
+.homeRank b{position:absolute;left:6px;width:54px;font:italic 900 24px var(--display)}
+.homeRank span{font:700 13px var(--display);text-align:left}
+#lvl .homeRank strong{display:block;color:#ffeb7c;font:italic 900 18px var(--display)}
+#home [data-news]{position:absolute;right:0;top:60px;z-index:6;display:block;pointer-events:auto;margin-top:15px;padding:8px 14px;color:white;background:#0e2655;border-left:4px solid #55fff2;font:italic 800 17px var(--display);text-transform:uppercase}
+#pass .routeState{display:block;background:#223860;color:#d7e6ff;font:800 14px/1.45 var(--display);text-transform:uppercase;letter-spacing:.04em}
+#pass .ready .routeState{background:#ffdf46;color:#142759}
+#pass .got .routeState{background:#42f5c6;color:#062947}
+#pass .locked .art svg{filter:saturate(.35);opacity:.72}
+#pass .routeLine .node{opacity:1;min-height:125px}
+#pass .routeLine .node .dot{font:italic 900 15px var(--display);min-width:26px;height:26px;width:auto;display:grid;place-items:center}
+#pass .routeHead p{font-size:15px}
+#shop .hangar>div{grid-template-columns:repeat(4,1fr)}
+#shop .hangar [data-offer]{background:radial-gradient(ellipse at 50% 44%,color-mix(in srgb,var(--ink) 65%,#102777),#081b56 80%);padding:6%;height:auto}
+#shop .hangar [data-offer] svg{height:min(24vh,16vw)}
+#shop .hangar [data-offer] b{font:800 19px var(--display)}
+.flightDialog{margin:auto;max-width:94vw;max-height:94dvh;padding:clamp(18px,4vh,45px);color:white;background:radial-gradient(ellipse at 45% 35%,#237edd,#102879 75%);border:0;border-top:6px solid var(--ink,#5affed);font:600 19px/1.3 var(--display);box-shadow:0 20px 60px #011134ac;animation:flightIn .23s ease-out}
+@keyframes flightIn{from{opacity:0;transform:translateY(28px) rotate(-4deg) scale(.93)}}
+.flightDialog::backdrop{background:#051639ab;backdrop-filter:blur(5px)}
+.flightDialog h2,.flightDialog h3{font:italic 900 clamp(34px,6vh,68px)/1 var(--display);text-transform:uppercase;margin:9px 0;text-shadow:3px 4px #092363}
+.flightDialog h3{font-size:32px;color:var(--ink)}
+.flightDialog small{text-transform:uppercase;letter-spacing:.11em;color:#abfffb}
+.flightDialog footer{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px}
+.flightDialog button,.flightDialog .punch{font:italic 900 20px var(--display);min-width:44px;min-height:44px;padding:7px 15px;color:white;background:#051e5c;transform:skew(-5deg);text-transform:uppercase}
+.flightDialog .punch{background:#ffdf44;color:#06184a}
+.unlock{text-align:center;width:490px}
+.prizeArt{background:repeating-conic-gradient(#ffffff0c 0deg 10deg,transparent 10deg 20deg);padding:10px}
+.prizeArt svg{height:min(32vh,260px);width:100%;filter:drop-shadow(0 8px 9px #06184b80)}
+.flightNews{width:720px;background:linear-gradient(90deg,#071749fc,#0a215393 65%,#11285344),url(../assets/aurora.png) center/cover}
+.flightNews p{max-width:420px;text-shadow:1px 2px 2px #061437}
+.flightNews section{background:#051938e6;padding:14px;border-left:4px solid #ffdb4f}
+.flightNews section p{margin:4px 0;max-width:none;font-size:17px}
+.flightNews section strong{color:#ffe45c;text-transform:uppercase}
+.gestureWheel{border:none;background:none;box-shadow:none;text-align:center;padding:8px;overflow:hidden}
+.wheelFace{position:relative;width:min(64dvh,84vw);aspect-ratio:1;margin:15px auto;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#02142dbb 0 22%,transparent 22.5% 23%,#0d1b38dc 23.5% 69%,#73eafa 69.5% 70%,transparent 70.5%)}
+.wheelFace strong{width:28%;font:italic 800 clamp(14px,3vh,26px) var(--display);text-transform:uppercase}
+.wheelFace [data-gesture]{position:absolute;inset:38%;width:24%;height:24%;padding:2%;background:#1b4281;transform:rotate(calc(45deg * var(--step))) translateY(-144%) rotate(calc(-45deg * var(--step)));border-radius:50%}
+.wheelFace svg{width:100%;height:100%}
+.wheelFace kbd{position:absolute;bottom:-4px;left:40%;color:#071a46;background:white;padding:1px 5px;border-radius:4px;font:800 14px var(--display)}
+:is(.flightDialog button,.homeRank,[data-news],[data-offer]){transition:scale .15s,box-shadow .15s,filter .15s}
+:is(.flightDialog button,.homeRank,[data-news],[data-offer]):enabled:is(:hover,:focus-visible){outline:3px solid #fff56f;filter:brightness(1.2);scale:1.04}
+:is(.flightDialog button,.homeRank,[data-news],[data-offer]):enabled:active{scale:.96}
+.flightDialog button:disabled{opacity:.48;cursor:default}
+@media(max-width:800px){
+ #shop .hangar>div{grid-template-columns:repeat(2,1fr)}
+ #home [data-news]{min-height:44px;font-size:13px}
+ .homeRank span{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.flightDialog,.homeRank circle+circle{animation:none}}
+
+#redeploy{position:absolute;inset:0;z-index:14;pointer-events:none;background:radial-gradient(ellipse,#075ab42b,#041a67aa);display:flex;flex-direction:column;align-items:center;padding-top:19vh;font:italic 900 32px var(--display);color:white;text-shadow:2px 3px #063166}
+#redeploy strong{padding:6px 26px;background:#081d50d9;transform:rotate(-2deg);text-transform:uppercase;animation:flightIn .24s both}
+#redeploy b{display:grid;place-items:center;width:96px;height:96px;margin-top:16px;border-radius:50%;background:radial-gradient(circle,#07315b 56%,transparent 57%),conic-gradient(#61ffef var(--turn),#c1e8ff44 0);animation:redeployPulse 1s infinite}
+@keyframes redeployPulse{0%,100%{scale:1}18%{scale:1.09}}
+@media(prefers-reduced-motion:reduce){#redeploy b,#redeploy strong{animation:none}}
+
+.app .view{overflow:clip}
+.app .view .page{transition-property:transform,opacity,visibility;transition-duration:.19s}
+df-model{display:block;min-width:0;min-height:0;width:100%;height:100%;position:relative;pointer-events:none;filter:drop-shadow(0 4px 3px #01113170)}
+df-model canvas,#locker .cxp df-model canvas,#locker .tp df-model canvas{display:block;position:absolute;inset:0;object-fit:contain;width:100%;height:100%;pointer-events:none}
+.routeArt df-model{height:clamp(150px,34vh,410px)}
+.prizeArt df-model{height:min(32vh,260px)}
+#shop .hangar [data-offer] df-model{height:min(26vh,18vw)}
+:is(.routeArt,.prizeArt,.cxb,.freeDesk article) df-model{touch-action:pan-y;pointer-events:auto;cursor:grab;filter:drop-shadow(0 13px 10px #02174488)}
+:is(.routeArt,.prizeArt,.cxb,.freeDesk article) df-model:active{cursor:grabbing}
+#pass .locked .art df-model{opacity:.8;filter:saturate(.6)}
+#pass .routeLine .node .art{overflow:hidden}
+#pass .routeLine .node{height:clamp(136px,20vh,202px)}
+#pass .routeLine .node .dot{z-index:1}
+@media(max-width:800px){#shop .hangar [data-offer] df-model{height:140px}.routeArt df-model{height:160px}}
+
+#skyPrompt{position:absolute;top:66%;left:50%;transform:translateX(-50%) skewX(-7deg);color:#fff;padding:7px 16px;background:#07204aed;border-bottom:3px solid #6ffff1;font-weight:900;text-transform:uppercase;font-variant-numeric:tabular-nums}
+#skyPrompt.warning{background:#a31b39ef;border-color:#ffd8af}
+
+.flightFinds{color:#ccf9ff;background:#061d50ae;padding:0 16px;margin-top:12px}
+.flightFinds summary{cursor:pointer;font-size:18px;padding:12px 0;text-transform:uppercase}
+.flightFinds summary:hover,.flightFinds summary:focus-visible{color:#ffdf54}
+.flightFinds ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));list-style:none;padding:4px;gap:6px;max-height:23dvh;overflow:auto}
+.flightFinds li{background:#0a275d;padding:6px;color:#b5caef}
+.flightFinds .found{color:#72fbdc;background:#114570}
+
+#game #gm .gt [data-catalog]{margin-left:auto;margin-right:10px;background:#51f3e0;color:#062955;transform:skew(-7deg);font:italic 800 16px var(--display);padding:7px 12px;text-transform:uppercase;transition:transform .15s ease,background .15s ease}
+#game #gm .gt [data-catalog] kbd{margin-left:5px;background:#05254c;color:#fff;padding:1px 5px;border-radius:3px}
+#game #gm .gt [data-catalog]:hover,#game #gm .gt [data-catalog]:focus-visible{background:#ffe455;outline:2px solid #fff}
+#game #gm .gt [data-catalog]:active{transform:skew(-7deg) scale(.96)}
+#game #gm .gt [data-catalog]:disabled{opacity:.5}
+@media(pointer:coarse){#game #gm .gt [data-catalog]{min-height:44px}}
+@media(max-width:500px){#game #gm[data-page=inv] .gt{padding:0 8px;font-size:19px}#game #gm .gt [data-catalog]{font-size:14px;padding-inline:6px;margin-right:4px}#game #gm .gt .return{font-size:13px;padding:5px}}
+.sectorRail{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center}
+.sectorRail .routeLine{grid-area:1/2}
+#pass .sectorArrow{grid-area:1/1;display:grid;place-items:center;padding:0;width:44px;height:66px;color:white;background:#071f59c9;transform:skew(-5deg);border-bottom:4px solid #4ddaff;transition:background .15s,scale .15s}
+#pass .routeLine+.sectorArrow{grid-column:3}
+#pass .sectorArrow svg{width:23px;transform:skew(5deg)}
+#pass .sectorArrow:hover,#pass .sectorArrow:focus-visible{background:#ffe044;color:#051947;outline:2px solid white}
+#pass .sectorArrow:active{scale:.94}
+#game #gm .gear [data-sel="6"],#game #slots .cell[data-index="6"],.deskSlots [data-field-slot="6"]{border:2px solid #5beafa;background:linear-gradient(135deg,#175b88,#092043)}
+#game #redeploy{background:linear-gradient(rgb(0 0 0 / var(--veil)),rgb(0 0 0 / var(--veil))),radial-gradient(ellipse,#075ab42b,#041a67aa)}
+#skyFade{position:absolute;inset:0;pointer-events:none;z-index:14;background:black}
+
+#game #slots .utilitySlot{position:absolute;right:0;bottom:calc(100% + 13px);--size:clamp(42px,4.8vh,50px)}
+#game #slots .utilitySlot .cell{width:var(--size);height:var(--size)}
+#game #slots .utilitySlot .cell em{left:auto;right:calc(100% + 6px);top:50%;margin:0;transform:translateY(-50%);font-size:12px}
+#game #slots .utilitySlot .chosen{outline:2px solid white;transform:none}
+#game #slots .slotCursor[hidden]{display:none}
+#game #slots .utilitySlot .cell:not(:has(img))::after,#game #gm .utilityRow .fr:not(:has(img))::after{content:'';position:absolute;inset:30% 19%;background:#75dfff;clip-path:polygon(0 60%,20% 15%,50% 0,80% 15%,100% 60%,60% 34%,50% 100%,40% 34%)}
+#game #gm .iv .utilityRow{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(95deg,#093f63,#071c39);border-left:3px solid #62e6ff;padding-left:10px;margin-bottom:8px}
+#game #gm .iv .utilityRow h3{margin:0;color:#aefbff}
+#game #gm .utilityRow .it{width:52px;height:52px;padding:0;position:relative}
+#game #gm .utilityRow .fr{display:grid;position:relative;width:100%;height:100%}
+#game #gm .utilityRow .fr img{width:100%;height:100%;object-fit:contain}
+.deskUtility{display:flex;align-items:center;gap:5px;pointer-events:none}
+.deskUtility span{display:grid;place-items:center;width:38px;height:38px;background:#082653;border:2px solid #62e6ff;color:#92f7ff}
+.deskUtility img{width:34px;height:34px}
+.app .view #shop.page{overflow-y:auto;align-items:safe center}
+#shop .hangar>div{margin-top:1.5vh}
+#shop .hangar [data-offer]{padding:4%}
+#shop .hangar [data-offer] df-model{height:clamp(100px,15vh,175px)}
+#shop .hangar h3{font:italic 800 24px var(--display);text-transform:uppercase;margin:30px 0 8px}
+@media(max-width:1100px){#game #quickbar #slots .hints{display:none}}
+
+.gearConfig{display:flex;gap:4px;flex-wrap:wrap}
+.gearConfig button{padding:6px 9px;background:#08255a;color:white;transition:transform .15s,background .15s}
+.gearConfig button[aria-pressed=true]{background:#ffdf54;color:#06214e}
+.gearConfig button:hover,.gearConfig button:focus-visible{outline:2px solid white;transform:translateY(-2px)}
+.gearConfig button:active{transform:scale(.96)}
+.gearConfig.wheelStrip{display:grid;grid-template-columns:repeat(8,1fr)}
+.wheelStrip button{position:relative;padding:1px;min-width:0;height:clamp(44px,5vw,78px);border-bottom:3px solid #55ecff}
+.wheelStrip img{width:100%;height:100%;object-fit:contain}
+.wheelStrip kbd{position:absolute;left:1px;top:1px;background:#001e46;color:white;padding:1px 4px;z-index:1}
+#gh.downpour:before,#gh.downpour:after{content:'';position:absolute;pointer-events:none;inset:0}
+#gh.downpour:before{box-shadow:inset 0 0 17vmin #5624c79c;background-color:#6035ca18;transition:background-color .18s}
+#gh.downpour.winds:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='187' height='171'%3E%3Cpath stroke='%23acf5ff' opacity='.36' d='M30 35l-6 21M75 90l-3 10M149 10l-4 14M112 136l-6 21M180 68l-7 25'/%3E%3C/svg%3E");animation:stormRain .29s linear infinite}
+#gh.downpour.lightning:before{background-color:#d1deff4a}
+#gh.downpour:after{content:"YOU'RE IN THE STORM - RUN!";inset:68% auto auto 50%;transform:translateX(-50%) skew(-6deg);white-space:nowrap;background:linear-gradient(105deg,#201155ed,#6735abcf);border-left:4px solid #65eeff;color:#fff474;padding:7px 17px;font-size:clamp(15px,2vw,26px);text-shadow:1px 2px #2a1656}
+#gh.downpour.winds:after{animation:stormEntry .32s ease-out}
+@keyframes stormRain{to{background-position:-47px 171px}}
+@keyframes stormEntry{from{opacity:0;transform:translate(-50%,15px) scale(.75)}}
+@media(prefers-reduced-motion:reduce){#gh.downpour.winds:before,#gh.downpour.winds:after{animation:none}#gh.downpour.lightning:before{background-color:#6035ca18}}

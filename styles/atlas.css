@@ -1,0 +1,118 @@
+body.session-page > :not(#sessionNotice){display:none!important}
+body.session-page{margin:0;padding:0;overflow:auto;background:#051537}
+#sessionNotice{
+  display:grid;place-items:center;box-sizing:border-box;min-height:100vh;min-height:100dvh;
+  padding:36px 6vw;text-align:center;color:white;font:500 16px/1.55 Rubik,system-ui;
+  background:linear-gradient(116deg,transparent 30%,#72caff08 30% 68%,transparent 68%),
+    radial-gradient(ellipse at 50% 42%,#1559a5 0,#0a3375 44%,#041331 100%);
+}
+#sessionNotice section{width:min(100%,720px);min-width:0}
+#sessionNotice h1{
+  margin:18px 0 16px;font:italic 800 clamp(42px,8vw,98px)/.98 var(--display),system-ui;
+  text-transform:uppercase;text-shadow:0 6px #071d49;outline:0;text-wrap:balance
+}
+#sessionNotice p{max-width:48ch;margin:0 auto;color:#edf7ff;text-wrap:pretty}
+.sessionActions{display:flex;justify-content:center;gap:16px;margin-top:32px;flex-wrap:wrap}
+#sessionNotice .sessionActions button{min-height:54px;box-shadow:0 5px #04173b;clip-path:polygon(5% 0,100% 0,95% 100%,0 100%);padding-inline:34px}
+#sessionNotice #closeSession{background:#09275c;color:white}
+#sessionNotice #closeSession:hover{background:#184c90}
+#sessionNotice .sessionActions button:focus-visible{outline:0;box-shadow:inset 0 0 0 5px #57fbff,inset 0 0 0 7px #052451}
+#closeHint:not(:empty){margin:22px auto 0;color:#ffe683}
+.savingLine{width:min(290px,80%);height:6px;background:linear-gradient(100deg,#1858a2 30%,#80ffef 50%,#1858a2 70%) 0/250%;animation:pilotSave 1.2s linear infinite}
+@keyframes pilotSave{to{background-position:-167%}}
+@media(prefers-reduced-motion:reduce){.savingLine{animation:none;background:#80ffef}}
+@media(max-width:560px){#sessionNotice .sessionActions button{width:min(100%,320px)}}
+#sessionNotice small,.atlasBrand{color:#7bf6e3;font:800 12px Rubik,system-ui;letter-spacing:.16em}
+.comingAtlas h2{font:italic 800 42px/1 var(--display);text-transform:uppercase;margin:18px 0 10px}
+#sessionNotice button{padding:12px 28px;background:#ffe15c;color:#08203d;font:italic 800 24px var(--display);text-transform:uppercase;border:0}
+#game #gm[data-page=map]{background:#071b3f;backdrop-filter:none;z-index:60}
+.atlasDeck{position:absolute;inset:0;display:grid;grid-template-rows:clamp(54px,7vh,80px) 1fr;isolation:isolate;background:radial-gradient(ellipse at center,#126794,#0a345e 62%,#071c3c);font:600 14px Rubik,system-ui;font-variant-numeric:tabular-nums;--edge:clamp(18px,2.6vw,70px);--side:clamp(219px,19vw,312px)}
+.atlasDeck.isRange{background:radial-gradient(ellipse at 50% 40%,#14617d,#093849 60%,#041c33)}
+.regionDialog{width:min(430px,90vw);border:2px solid #5cffe2;color:white;background:linear-gradient(120deg,#163a68,#061730);padding:24px;box-shadow:0 9px 0 #061129;border-radius:6px}
+.regionDialog::backdrop{background:#030e22be}
+.regionDialog h2,.localAccount h3{margin:6px 0;font:italic 800 27px var(--display);text-transform:uppercase}
+.regionDialog>div{max-height:48vh;overflow:auto;scrollbar-color:#64ffe4 #071d36}
+.regionDialog input,.regionDialog button{display:block;width:100%;font:600 16px Rubik,system-ui;background:#113965;color:#fff;padding:12px 16px;text-align:left;border:none;margin-bottom:4px}
+.regionDialog input{border-bottom:2px solid #64ffe4;background:#021932}
+.regionDialog button:hover,.regionDialog button:focus-visible,.regionDialog .regionBack{background:#57ffe3;color:#081836}
+.localAccount{padding:16px;line-height:1.5;background:#081c3a;font:500 14px/1.5 Rubik,system-ui}
+.options .localAccount button{margin:6px 6px 4px 0;width:auto;min-height:42px}
+:is(#enter,#drop,.modeCards button,.applyMode,.atlasNav button,.chartTools button,.pilotActions button,.missionTabs button,.modeBack):enabled:is(:hover,:focus-visible){outline:3px solid #fff;outline-offset:3px;box-shadow:0 7px 0 #081c3b99;rotate:-1deg}
+:is(#enter,#drop,.modeCards button,.applyMode,.atlasNav button,.chartTools button,.pilotActions button,.missionTabs button,.modeBack):enabled:active{scale:.956;rotate:1deg;animation:holdEdge .68s ease-in-out infinite alternate}
+@keyframes holdEdge{from{outline:3px solid white;outline-offset:3px}to{outline:5px solid #61ffe0;outline-offset:7px}}
+#game #lcard:has(.searchBar){outline:3px solid white;outline-offset:3px;rotate:-1.5deg;animation:holdEdge .64s ease-in-out infinite alternate}
+#game #lcard .searchBar{height:13px}
+#game #lcard .searchBar b{transition:width 75ms linear}
+#game #pause .receipt{overflow:hidden auto;scrollbar-width:thin;scrollbar-color:#46ffe3 #071739}
+#game #pause .card{overflow:hidden auto;scrollbar-width:thin}
+#game #pause .receipt :is(div,strong,em){animation-name:receiptLine}
+@keyframes receiptLine{from{opacity:0;scale:.86}78%{opacity:1;scale:1}}
+#game #pause .recap{animation:none}
+.atlasDeck [hidden]{display:none!important}
+.atlasNav{display:flex;align-items:center;gap:2vw;padding:0 var(--edge);background:#061632;box-shadow:0 1px 0 #6ce7ff44;z-index:1}
+.atlasBrand b{color:#ffc648}
+.atlasDeck button,#sessionNotice button{font-family:var(--display),system-ui;border:none;cursor:pointer;transition:background .16s,color .16s,transform .16s,box-shadow .16s}
+.atlasNav button,.indexTabs button,.chartTools button{color:#c2edff;text-transform:uppercase;background:none;font:italic 800 21px/1 var(--display),system-ui;padding:9px 19px}
+.atlasNav [role=tablist]{display:flex;align-items:center;gap:6px}
+.atlasNav [aria-selected=true]{color:#09244d;background:white;transform:skewX(-9deg)}
+.atlasNav .atlasExit{padding:9px 14px;color:#dff7ff;background:#15345c;font-size:17px}
+.atlasNav kbd{font:700 12px Rubik,system-ui;color:#09213e;background:#ebfbff;border-radius:3px;display:inline-block;vertical-align:2px;padding:2px 5px;margin-right:4px}
+.atlasLevel{width:min(21vw,320px);display:grid;grid-template-columns:1fr auto;gap:5px 10px;margin-left:auto;font:800 15px var(--display)}
+.atlasLevel strong{color:#ffe670}
+.atlasLevel .ticks{grid-column:1/-1}
+#chartScreen{position:relative;display:grid;grid-template-columns:var(--side) minmax(0,1fr) var(--side);grid-template-rows:minmax(0,1fr) 44px;gap:14px 24px;min-height:0;padding:clamp(12px,2.2vh,32px) var(--edge) 13px;background:linear-gradient(90deg,#04173066,transparent 35% 65%,#04173066),repeating-linear-gradient(90deg,transparent 0 54px,#96e8ff08 54px 55px),repeating-linear-gradient(transparent 0 54px,#96e8ff08 54px 55px)}
+.chartStage{height:100%;min-width:0;position:relative;display:grid;place-items:center}
+#chartScreen #bigmap{display:block;border:none;position:absolute;width:min(100%,calc(100dvh - clamp(54px,7vh,80px) - clamp(12px,2.2vh,32px) - 71px));height:auto;outline:1px solid #8ffbff46;border-radius:4px;box-shadow:0 6px 32px #031d3680;touch-action:none;cursor:grab}
+#chartScreen #bigmap:active{cursor:grabbing}
+.chartStage i{display:none;pointer-events:none;position:absolute;width:18px;height:18px;background:linear-gradient(white,white) center/100% 2px no-repeat,linear-gradient(white,white) center/2px 100% no-repeat;filter:drop-shadow(0 1px 2px #062047)}
+#bigmap:focus-visible+i{display:block}
+.atlasPilot,.atlasCatalog{display:flex;flex-direction:column;min-height:0;overflow:auto;gap:12px;scrollbar-width:thin;scrollbar-color:#70e5e5 #061836}
+.atlasDeck article{background:#061b3ded;border:1px solid #659dd040;border-radius:5px;overflow:hidden;flex-shrink:0;padding-bottom:8px;box-shadow:0 7px 20px #0414312b}
+.atlasDeck article h2,.indexTabs{background:linear-gradient(105deg,#1374bc,#114586);margin:0 0 6px;padding:10px 17px;color:white;font:italic 800 23px/1.05 var(--display);text-transform:uppercase}
+.isRange article h2,.isRange .indexTabs{background:linear-gradient(115deg,#0d9788,#075970)}
+.atlasDeck .chartRow{display:flex;align-items:center;justify-content:space-between;color:#b5cee9;padding:8px 15px;font-size:clamp(12px,.96vw,15px);line-height:1.15}
+.chartRow b{color:white;font-variant-numeric:tabular-nums}
+.chartFace{display:flex;align-items:center;gap:10px;padding:10px 14px 14px;border-bottom:1px solid #9de8ff1a;margin-bottom:4px}
+.chartFace .face{background:linear-gradient(150deg,#1465af,#22e4c1);width:48px;height:48px;border:2px solid #faffff;border-radius:50%}
+.chartFace div{min-width:0;flex:1}
+.chartFace div b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chartFace small{color:#aad1f9;display:block;font-size:11px;margin-top:5px}
+#chartKills{font:italic 800 30px var(--display);color:#ffe16e}
+.chartTrack{margin:6px 16px;height:7px;background:#ffffff20}
+.chartTrack i{background:linear-gradient(90deg,#1c9bff,#45ffdf);display:block;height:100%}
+#survey p{font-size:12px;color:#b6cfe9;margin:12px 16px 7px;line-height:1.42}
+.indexTabs{display:flex;align-items:center;gap:10px;padding:5px 10px}
+.indexTabs button{font-size:19px;padding:7px;flex:1}
+.indexTabs [aria-pressed=true]{color:#091f43;background:#ccffff;transform:skew(-7deg)}
+.atlasCatalog article:first-child{display:flex;min-height:130px;flex-shrink:1;flex-direction:column}
+.chartList{padding:0 9px;overflow:auto;scrollbar-width:thin;scrollbar-color:#5ae6e0 #122853}
+.chartList>div,.atlasDeck .chartList button{color:#f1faff;background:none;display:flex;align-items:center;gap:13px;text-align:left;padding:4px 8px;min-height:37px;font:600 13px Rubik,system-ui;width:100%;border-radius:3px}
+.chartList img{height:28px;width:28px;image-rendering:pixelated}
+.chartList i{height:8px;width:8px;border:1px solid #71ffe3;background:#71ffe3;transform:rotate(45deg);margin-left:auto}
+.chartList [aria-pressed=false] i{background:none;border-color:#7196bd}
+.chartList [aria-pressed=false] span{color:#91adcc}
+.chartList b{color:#7effe1;margin-left:auto}
+#wayInfo{padding:5px 0}
+.chartTools{grid-column:1/-1;display:flex;align-items:stretch;justify-content:center;gap:8px}
+.chartTools span{align-self:center;font-size:13px;margin-right:16px;color:#c5e7ff}
+.chartTools div{display:flex;align-items:center;background:#071b3c}
+.chartTools button{font-size:17px;background:#113460;border-radius:3px;padding:0 17px;height:100%}
+.chartTools div button{font:800 19px Rubik,system-ui}
+.chartTools output{min-width:65px;text-align:center;color:#affff3}
+.atlasDeck button:disabled{opacity:.47;cursor:default}
+#game .atlasDeck button:hover:enabled,#sessionNotice button:hover{color:#0a1b36;background:#6ff5ed}
+.atlasDeck button:focus-visible,#sessionNotice button:focus-visible,#chartScreen #bigmap:focus-visible{outline:3px solid #ffe663;outline-offset:-3px}
+.atlasDeck button:active:enabled,#sessionNotice button:active{transform:scale(.96)}
+#atlasContent{overflow:auto;background:radial-gradient(ellipse at 68% 31%,#087db8,#083675 60%,#071e49);padding:3vh 5vw;scrollbar-color:#63f3df #072245}
+#atlasContent .briefing{margin:auto;width:min(1400px,100%);max-height:none;overflow:visible}
+#atlasContent .assignments article{padding:20px}
+#atlasContent .assignments h3,#atlasContent .row{display:flex;justify-content:space-between;gap:12px}
+#atlasContent .missionTabs{display:flex;gap:7px}
+#atlasContent .missionTabs button{font:italic 800 20px var(--display);padding:10px 22px;color:white;background:#061635}
+#atlasContent .missionTabs [aria-pressed=true]{background:#69ffe5;color:#051b3d}
+#atlasContent h2{font:italic 800 56px var(--display);text-transform:uppercase;margin:4px 0 14px}
+.bonusTrack{color:#ffe07b}
+.comingAtlas{height:100%;display:grid;place-content:center;text-align:center;text-transform:uppercase;color:#dff7ff}
+.comingAtlas strong{color:#ffe063;font:italic 800 27px var(--display)}
+@media(max-height:800px){.chartList>div,.atlasDeck .chartList button{min-height:33px}.atlasDeck article h2{font-size:21px}.atlasPilot,.atlasCatalog{gap:8px}.atlasDeck .chartRow{padding:7px 13px}}
+@media(max-width:1100px){.atlasDeck{--side:189px;--edge:10px}.atlasBrand,.chartTools span{display:none}#chartScreen{column-gap:10px}.chartTools button{padding:0 11px}.chartList>div,.atlasDeck .chartList button{font-size:12px;gap:8px}}

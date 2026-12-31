@@ -1,0 +1,81 @@
+#game.academy #stats.boarding{display:flex;flex-direction:column;align-items:flex-end}
+#game.academy #stats.boarding>div:not(.z){display:none}
+#game #stats .z i{background:var(--phase);border-radius:50%;box-shadow:inset 0 1px 2px #ffffff50,0 1px 4px #06142e66}
+#game #stats .z svg{width:69%;height:69%;stroke:white;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#game #stats .z b{font-variant-numeric:tabular-nums}
+#eventHub{position:relative;color:white;background:#512ea8;min-width:48px;border-bottom:3px solid #78faff}
+#eventHub svg{width:30px;display:block;margin:auto}
+#eventHub:after{content:'';position:absolute;right:3px;top:2px;width:10px;height:10px;border-radius:50%;background:#ffde38;box-shadow:0 0 10px #ffaf38}
+.eventSheet,.dispatch{margin:auto;inset:0;font:600 16px var(--display);width:min(930px,94vw);max-height:90dvh;padding:clamp(15px,3vw,34px);color:white;border:0;border-top:4px solid #62ffe8;background:repeating-linear-gradient(120deg,#fff0 0 34px,#ffffff08 35px 36px),radial-gradient(ellipse at 100% 0,#7945c2,transparent 72%),linear-gradient(130deg,#195db3,#0b1948);box-shadow:0 30px 90px #0008}
+.eventSheet::backdrop,.dispatch::backdrop{background:#041530be;backdrop-filter:blur(5px)}
+.eventSheet header{display:flex;align-items:center;justify-content:space-between}
+.eventSheet h2,.dispatch h2,.orbBook h2{font:italic 900 clamp(27px,4vw,54px)/1 var(--display);text-transform:uppercase;margin:6px 0;text-shadow:0 4px #101a50}
+.eventSheet small,.orbBook small,.dispatch small{color:#9afffb;letter-spacing:1px}
+.eventSheet section{max-height:59dvh;overflow:auto;scrollbar-color:#60faed #08173f}
+.eventSheet article{display:grid;grid-template-columns:1fr 2fr 1.55fr 1fr;align-items:center;gap:12px;padding:16px 20px;margin:5px 5px 5px 0;background:#071b4aad;border-left:5px solid #778df0}
+.eventSheet article.live{border-color:#ffdf48;background:#1856a9}
+.eventSheet article:last-child{display:block}
+.eventSheet strong{font:italic 900 22px var(--display);text-transform:uppercase}
+.eventSheet b{color:#ffe457;text-align:right}
+.eventSheet i{display:inline-block;background:linear-gradient(#8464e3,#291956);border-bottom:3px solid #cb99ff;transform:skew(-5deg);font-size:26px;width:30px;margin:2px;text-align:center}
+.eventSheet progress,.fieldBrief>progress{accent-color:#47fada;width:100%;height:9px;display:block;margin:5px 0}
+.dispatch{max-width:480px;text-align:center}
+.dispatch b{display:block;font-variant-numeric:tabular-nums}
+.dispatch:before{content:'';display:block;height:40px;width:40px;border:5px solid #ffffff29;border-top-color:#fff376;border-radius:50%;animation:scanRing .85s linear infinite;margin:0 auto 18px}
+@keyframes scanRing{to{transform:rotate(360deg)}}
+.dispatch button,.eventSheet button,.factory,.deskTabs .testGear{background:#41f5dc;color:#071b48;padding:8px 14px;font:italic 800 16px var(--display);text-transform:uppercase}
+.dispatch button{margin-top:20px;width:100%;height:48px}
+.factory{font-size:13px;align-self:start;padding:4px 12px;margin:4px 0}
+.bare{font-size:58px}
+.orbBook{padding:2vw;color:white;max-width:1060px;margin:auto}
+.orbBook>div{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.orbBook article{background:#061a45be;border-bottom:3px solid #315091;text-align:center;font:700 clamp(12px,1.1vw,18px) var(--display);padding:5px}
+.orbBook small{display:block;text-align:left}
+.orbBook i{display:block;width:min(6vw,10vh);aspect-ratio:1;margin:0 auto 6px;border-radius:50%;background:#020e29;box-shadow:inset 1px 2px 8px #4877b8}
+.orbBook .lit{background:linear-gradient(150deg,#115687,#252177);border-color:#52ffdf}
+.orbBook .lit i{background:radial-gradient(circle at 30% 25%,#fff,transparent 25%,#0008 85%),repeating-radial-gradient(circle at 60% 40%,#fff, hsl(var(--tone) 90% 55%) 2px var(--step));box-shadow:0 0 18px hsl(var(--tone) 90% 55%)}
+#quests .fieldBrief .assignments{grid-template-columns:1fr;gap:6px}
+#quests .fieldBrief article{display:grid;grid-template-columns:1fr 2fr;column-gap:24px;border-left:5px solid #47e9fa;padding:12px 20px}
+#quests .fieldBrief article h3{grid-row:1 / 5;display:grid;align-content:center;gap:6px}
+#quests .fieldBrief article>:not(h3){grid-column:2;width:100%;margin:3px 0}
+#quests .fieldBrief article h3{grid-column:1}
+#storm small svg{width:16px;height:16px;vertical-align:middle;margin-right:6px}
+#quests .fieldBrief .paid{border-color:#ffdf38}
+.friends .squadList{display:block;text-align:left;overflow:auto;min-height:0;margin:8px 0;padding:8px}
+.squadList>div{padding:8px 10px;margin:3px 0;background:#1a4077;border-left:3px solid #70e9ff}
+.squadList b{color:#70e9ff}
+.friends section{min-height:0;overflow:auto}
+.friends footer{margin-top:auto}
+#crew.away .friends,#game #gm.closing .friends{animation:panelOut .17s ease-in both}
+@keyframes panelOut{to{transform:translateX(-105%);opacity:0}}
+:is(.eventSheet,.dispatch,.friends,.fieldBrief) button,.factory,#game.academy #stats.boarding{display:flex;flex-direction:column;align-items:flex-end}
+#game.academy #stats.boarding>div:not(.z){display:none}
+#game #stats .z i{background:var(--phase);border-radius:50%;box-shadow:inset 0 1px 2px #ffffff50,0 1px 4px #06142e66}
+#game #stats .z svg{width:69%;height:69%;stroke:white;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#game #stats .z b{font-variant-numeric:tabular-nums}
+#eventHub{transition:filter .15s,scale .15s}
+:is(.eventSheet,.dispatch,.friends,.fieldBrief) button:hover,.factory:hover,#eventHub:hover{filter:brightness(1.2)}
+:is(.eventSheet,.dispatch,.friends,.fieldBrief) button:active,.factory:active,#eventHub:active{scale:.96}
+:is(.eventSheet,.dispatch,.friends,.fieldBrief) button:focus-visible,.factory:focus-visible,#eventHub:focus-visible{outline:3px solid #ffdf43}
+:is(.eventSheet,.dispatch,.friends,.fieldBrief) button:disabled{opacity:.5}
+@media(max-width:760px){.eventSheet article{grid-template-columns:1fr 2fr;padding:9px;font-size:14px}.orbBook>div{grid-template-columns:repeat(4,1fr)}#quests .fieldBrief article{display:block}.friends footer button,.factory,.eventSheet button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.dispatch:before,#crew .friends,#game #gm .friends{animation:none}}
+
+#game .deniedText{position:absolute;left:50%;top:59%;transform:translateX(-50%);font:italic 900 clamp(14px,1.65vh,19px) var(--display);color:#ff5454;text-shadow:0 2px 2px #270419,0 0 4px #25041c;pointer-events:none;z-index:37;text-transform:uppercase}
+#game #slots .utilitySlot .wingClock{position:absolute;inset:0;display:grid;place-items:center;color:white;font:italic 900 21px var(--display);font-variant-numeric:tabular-nums;background:linear-gradient(to top,#041333dc var(--remaining),#15305438 var(--remaining));text-shadow:0 2px 3px black;z-index:4;pointer-events:none}
+#game .stockGrid button span{white-space:nowrap;padding:3px 1px;font-size:clamp(10px,.91vw,13px)}
+#game.training #slots .divider,#game.training #slots .reserve{display:none}
+
+#game .airCharge{position:absolute;right:2vw;bottom:12vh;z-index:8;display:flex;align-items:center;gap:12px;padding:8px 13px;background:linear-gradient(to top,#0c2249ed var(--remaining),#1e6798e3 var(--remaining));color:white;border-bottom:3px solid #53fff4;transform:skew(-6deg);font:italic 800 15px var(--display);text-transform:uppercase;pointer-events:none}
+#game .airCharge strong{font-size:22px;color:#fff6a0;font-variant-numeric:tabular-nums}
+#game .airCharge[hidden],#game:not([data-mode="air"]) .airCharge{display:none}
+
+.pinHint{position:absolute;z-index:12;pointer-events:none;padding:7px 13px;background:#061833ed;border-left:4px solid #ff375d;color:white;font-size:15px;font-weight:800;white-space:pre}
+.pinHint[hidden]{display:none}
+
+.pilotLock{background:#09265b;color:white;border:0;border-top:4px solid #52ffef;padding:32px;font:inherit}.pilotLock::backdrop{background:#00122ac9}.pilotLock h2{color:#ffe457}#pilotAccount:hover,#pilotAccount:focus-visible{outline:2px solid #56fff1}#pilotAccount:active{scale:.96}
+
+.guest :is(#eventHub,#lvl,#shards,#practice,#missions,.atlasLevel,[data-tab=locker],[data-tab=career],[data-tab=pass],[data-tab=shop],[data-tab=quests],[data-social=locker],[data-social=quests],[data-social=career],[data-category=Account],[data-flip=anonymous],.eventTab){display:none!important}
+.pilotDot{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;margin-right:8px;color:white}
+.friends footer button,.dispatch button{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.friends footer kbd,.dispatch kbd{background:white;color:#081634;padding:3px 7px;border-radius:4px}
