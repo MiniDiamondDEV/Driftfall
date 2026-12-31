@@ -1,0 +1,27 @@
+#pilotSetup{
+  width:min(520px,94vw);max-height:92dvh;overflow:auto;margin:auto;
+  border:1px solid #73dafa88;border-top:4px solid #63ffe2;border-radius:12px;
+  background:linear-gradient(140deg,#134480,#071937 64%);color:#fff;
+  padding:30px;box-shadow:0 24px 80px #001029aa;
+  font:500 16px/1.45 Rubik,system-ui;
+}
+#pilotSetup::backdrop{background:#03142cca;backdrop-filter:blur(9px)}
+#pilotSetup :is(.pilotHead,.pilotActions,.steps){display:flex;align-items:center;justify-content:space-between;gap:8px}
+#pilotSetup .pilotHead{font-size:12px;letter-spacing:.12em;color:#7bfce4}
+#pilotSetup .steps i{height:5px;background:#fff2;flex:1;transform:skew(-18deg);margin:12px 0 20px}
+#pilotSetup .steps i.filled{background:#53ffdb}
+#pilotSetup h2{font:italic 800 38px/1 var(--display);margin:0 0 20px;text-transform:uppercase}
+#pilotSetup fieldset{border:0;padding:0;margin:0}
+#pilotSetup label{display:flex;align-items:flex-start;gap:12px;font-weight:700}
+#pilotSetup label:has(input){background:#173b68;padding:13px;margin:8px 0;border-radius:6px;cursor:pointer;border:1px solid transparent}
+#pilotSetup label:has(:checked){border-color:#64ffe0;background:#11475a}
+#pilotSetup input:is([type=radio],[type=checkbox]){flex:none;width:19px;height:19px;margin:2px 0;accent-color:#62ffde}
+#pilotAlias{width:100%;margin:14px 0 5px;background:#041632;border:2px solid #5194c1;padding:14px;border-radius:6px;font:600 18px Rubik,system-ui;color:white}
+#pilotSetup :is(p,small){display:block;color:#d4e7fb;font:500 14px/1.45 Rubik,system-ui;margin-top:4px}
+#pilotSetup .pilotActions{margin-top:24px}
+#pilotSetup button{font:italic 800 19px var(--display);padding:13px 25px;border-radius:5px;background:#254978;color:#fff;transition:transform .15s,filter .15s;text-transform:uppercase}
+#pilotSetup #pilotNext{color:#081833;background:#ffdb49;min-width:170px}
+#pilotSetup :is(label,button):hover{filter:brightness(1.15)}
+#pilotSetup :focus-visible{outline:3px solid #ffdd54;outline-offset:3px}
+#pilotSetup button:active{transform:scale(.96)}
+#pilotSetup button:disabled{opacity:.5}

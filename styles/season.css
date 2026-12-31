@@ -1,0 +1,114 @@
+/* Flight deck */
+main.app{padding-bottom:56px;gap:10px;--skyline:#68faff;--saffron:#ffdf48}
+.app>header{background:linear-gradient(100deg,#051e5bd9,#0d54a8a8 60%,#092359d9);margin-inline:-3vw;padding-inline:3vw;border-bottom:2px solid #55f6ff80}
+.app nav button.on{color:#041947;background:#fff;box-shadow:0 4px #38ebef;transform:skew(-7deg)}
+#flightKeys,.deskTop,.deskTabs,.deskSlots{display:flex;align-items:center;gap:10px}
+#flightKeys{position:absolute;bottom:0;left:0;right:0;height:48px;padding:0 3%;background:linear-gradient(105deg,#061541,#123f91 65%,#142462);border-top:2px solid #57d8ff77;z-index:8}
+#flightKeys span{margin:auto;font:italic 800 14px var(--display);color:#99d9ff;letter-spacing:.15em}
+#flightKeys kbd,.deskTop kbd{color:#072758;background:#fff;border-radius:4px;box-shadow:0 2px #76befc;padding:1px 6px;margin-right:4px;font:800 14px var(--display)}
+#flightKeys button,#pilotGuide button,.deskTop button,.deskTabs button,[data-catalog]{
+  font:italic 800 18px var(--display);text-transform:uppercase;padding:7px 16px;background:#124d9c;color:white;transform:skew(-5deg);border:1px solid #9cffff4d}
+#flightKeys button{background:transparent;border:none;min-height:44px}
+:is(.app,#pilotGuide,.freeDesk,#modeSelect) button{transition:scale .15s,filter .15s,box-shadow .15s,background-color .15s}
+:is(.app,#pilotGuide,.freeDesk,#modeSelect) button:enabled:hover{filter:brightness(1.18);box-shadow:0 3px #6cffff}
+:is(.app,#pilotGuide,.freeDesk,#modeSelect) button:focus-visible{outline:3px solid #fff15d;outline-offset:2px}
+:is(.app,#pilotGuide,.freeDesk,#modeSelect) button:enabled:active{scale:.96;filter:brightness(1.3)}
+:is(.app,#pilotGuide,.freeDesk) button:disabled{opacity:.56;cursor:default}
+.app #home .season small{background:#ffe244;color:#0c245a;box-shadow:5px 5px #e77235;transform:rotate(-4deg)}
+.app #home .playlist{background:linear-gradient(104deg,#062560 20%,#05235891),url(../assets/atoll.jpg) center/cover;border-top:4px solid #5ffbff;transform:skewY(-2deg)}
+#home #missions{background:linear-gradient(115deg,#062160ef,#135dbac9);border-left:5px solid #68faff}
+#home #drop,.app .punch,#pilotGuide .punch,.freeDesk .fieldTake{background:linear-gradient(115deg,#ffda36 0 64%,#ffe963 64%);color:#071a47;box-shadow:0 5px #ed8a34;transform:skew(-6deg);font:italic 900 24px var(--display);text-transform:uppercase;padding:10px 20px}
+:is(#home #drop,.punch,.fieldTake):enabled:active{background-position:100%;box-shadow:0 0 0 4px white;animation:charge .5s both}
+@keyframes charge{to{box-shadow:inset 350px 0 #ffffff60,0 0 0 4px white}}
+#modeSelect [data-mode=freeplay] .scene{background:linear-gradient(145deg,#00988870,#154acd50),url(../assets/atoll.jpg) 75% center/cover;filter:hue-rotate(62deg)}
+.newMode,.freeDesk em{position:absolute;right:7%;top:9%;padding:3px 10px;background:#ffdf46;color:#12204c;transform:rotate(7deg);font:italic 900 18px var(--display)}
+.app .view .page:not(#home){--tone:#0d8dd4;--abyss:#0c215d;
+  background:repeating-linear-gradient(118deg,#ffffff05 0 2px,transparent 2px 32px),radial-gradient(ellipse at 61% 35%,var(--tone),#10479b 62%,var(--abyss));
+  border-top:4px solid #5ef6fd;scrollbar-color:#68ebff #11265e}
+.app .view #locker.page{--tone:#10b3dd}
+.app .view #career.page{--tone:#7c55d7;--abyss:#301564}
+.app .view #quests.page{--tone:#1881be;--abyss:#1a1863}
+.app .view #shop.page{--tone:#c54e9a;--abyss:#311167}
+.app .view #settings.page{--tone:#124889}
+.app #locker .cxn,.app #locker .emptySlot{border-radius:0;transform:skew(-3deg);border-bottom:5px solid var(--r,#5086ca)}
+.app #locker .cxn.sel{outline:3px solid #ffe540}
+.app #locker .cxg{padding:7px;scrollbar-color:#78faff #102c77}
+.app #pass.page{display:grid;grid-template-rows:1fr auto;gap:14px;padding:2% 3%;--tone:#10bccc}
+.routePanel{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:4%;min-height:180px}
+.routeHead small,.hangar small,#pilotGuide small,.routePanel article small{font:800 16px var(--display);letter-spacing:.12em;text-transform:uppercase;color:#aefbff}
+.app .routePanel h2,.app .hangar h2,#pilotGuide h2{font:italic 900 clamp(38px,5vw,92px)/.97 var(--display);text-shadow:0 5px #0d2c76;text-transform:uppercase;margin:.15em 0 .35em}
+.routeHead b{display:block;color:#ffe778;font:800 18px var(--display);margin-bottom:10px}
+.routeHead span{margin-left:1em;font-size:12px}
+.routeHead .ticks{height:10px;background:#061948;margin:6px 0 16px}
+.routeHead .ticks i{display:block;height:100%;background:linear-gradient(90deg,#b37dff,#45fff5)}
+.routeHead p,.routePanel p,.hangar p,#pilotGuide p{font:600 17px/1.32 var(--display);margin:10px 0 18px}
+.routeArt{position:relative;display:grid;place-items:center;height:100%;isolation:isolate}
+.routeArt:before{content:'';position:absolute;width:min(23vw,30vh);aspect-ratio:1;background:repeating-conic-gradient(#ffffff35 0deg 12deg,transparent 13deg 28deg);mask:radial-gradient(black,transparent 72%);scale:1.65;z-index:-1}
+.routeArt svg{width:100%;height:clamp(150px,31vh,380px);filter:drop-shadow(0 15px 10px #00175266);animation:land .25s ease-out}
+@keyframes land{from{opacity:0;transform:translateY(-12px) rotate(-7deg) scale(.85)}}
+.routePanel article{background:linear-gradient(120deg,#041947ef,#071d59bb);border-left:7px solid var(--ink);padding:6%;transform:skewY(-2deg)}
+.routePanel h3,.hangar strong{font:italic 900 clamp(23px,3vw,60px)/1 var(--display);text-transform:uppercase;margin:7px 0}
+.routePanel article strong{font:800 18px var(--display);color:var(--ink);text-transform:uppercase}
+.routeLine{display:grid;grid-template-columns:repeat(10,minmax(85px,1fr));gap:7px;overflow:auto;padding:14px 9px;scrollbar-color:cyan #143890}
+#pass .routeLine .node{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;min-width:0;width:100%;height:clamp(104px,18vh,196px);transform:skew(-4deg);padding:0;color:white;background:#091f58;border:2px solid #a2efff66}
+#pass .routeLine .node.sel{outline:4px solid #ffe448;translate:0 -6px;opacity:1}
+.routeLine .node .art{flex:1;min-height:0;width:100%;height:0;aspect-ratio:auto}
+.routeLine .art svg{height:100%;width:100%}
+.routeLine .node .dot{position:absolute;top:2px;left:3px;background:#092056;color:white;padding:2px 5px}
+.routeLine .node small{display:block;font:700 14px var(--display);white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:3px}
+.routeLine .node .rar{font:800 11px var(--display)}
+
+.hangar{padding:2%}
+.hangar>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:14px;margin-top:4vh}
+.hangar button{display:grid;color:white;text-align:left;gap:10px;transform:skewY(-3deg);padding:12px;background:linear-gradient(152deg,#052169,#124db3);border-top:6px solid var(--ink)}
+.hangar button svg{width:100%;height:20vh;filter:drop-shadow(0 6px 5px #001d54)}
+.hangar strong{font-size:24px}.hangar b{color:#ffdd56}
+#pilotGuide{margin:auto;padding:32px;background:linear-gradient(140deg,#136cb8,#082264);color:white;border:3px solid #63f5ff;width:min(480px,93vw);box-shadow:10px 10px #052158}
+#pilotGuide::backdrop{background:#031339b8;backdrop-filter:blur(4px)}
+#pilotGuide button{margin:3px}
+#pilotGuide p{font-size:21px}
+
+
+#game #gm:has(.freeDesk){position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:#041740a8;backdrop-filter:blur(6px);padding:2vmin}
+.freeDesk{width:min(1420px,100%);height:100%;margin:auto;background:linear-gradient(115deg,#065aab,#0d3584);display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,27%);grid-template-rows:auto auto minmax(0,1fr) auto;padding:2vmin;gap:12px;font:700 18px var(--display);animation:land .18s ease-out}
+.deskTop,.deskTabs{grid-column:1/-1}
+.deskTop strong{font:italic 900 36px var(--display);margin-right:auto}
+.deskTabs{background:#031c58;padding:5px 10px;overflow:auto}
+.deskTabs button{white-space:nowrap}
+.freeDesk em{font-size:14px;right:4%;top:4%}
+.deskTabs em{position:static;display:inline-block}
+.deskTabs button[aria-pressed=true]{background:#ffdf4b;color:#062465}
+.stockGrid{overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(130px,100%),1fr));grid-auto-rows:148px;align-content:start;gap:10px;background:#031c5894;padding:10px;scrollbar-color:#58dbff #142e6e}
+.stockGrid button,.deskSlots button{display:grid;place-items:center;position:relative;background:linear-gradient(155deg,#15295388,transparent),var(--ink,#113573);padding:4px;color:white;text-shadow:0 1px 4px #000;font:700 16px/1 var(--display);border:2px solid #d7f8ff57}
+.stockGrid button[aria-pressed=true],.deskSlots button[aria-pressed=true]{outline:4px solid #ffe446}
+.stockGrid button span{font-size:13px;color:white;background:#041740b0;padding:3px 6px;width:100%}
+.freeDesk :is(.stockGrid,article) :is(img,svg,df-model){width:92%;height:82px;object-fit:contain;filter:drop-shadow(0 6px 4px #04193388)}
+.freeDesk article{padding:16px;overflow:auto;border-top:8px solid var(--ink);background:linear-gradient(155deg,#0d326b,#030f36)}
+.freeDesk article :is(img,svg,df-model){height:clamp(90px,19vh,220px);display:block}
+.freeDesk article small{color:var(--ink);text-transform:uppercase}
+.freeDesk article h2{font:italic 900 clamp(23px,2.7vw,42px)/1 var(--display);margin:10px 0}
+.freeDesk article p{font:600 18px/1.25 var(--display);margin:12px 0}
+.freeDesk article div{display:flex;justify-content:space-between;padding:5px;border-bottom:1px solid #ffffff30}
+.freeDesk article [role=status]{color:#ffe462}
+.deskSlots{justify-content:center;gap:7px}
+.deskSlots button{width:min(10vw,80px);height:clamp(44px,9vh,80px)}
+.deskSlots img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+@media(max-width:850px){
+  #flightKeys span{display:none}#flightKeys{justify-content:space-between;gap:0;padding:0 1%}
+  #flightKeys button{font-size:14px;padding:2px}
+  .routePanel{grid-template-columns:1fr 1fr;gap:10px}.routeHead{grid-column:1/-1}
+  .routeHead p,.routeHead .ticks,.routeHead span,.routeHead strong{display:none}
+  #pass.page{grid-template-rows:auto auto auto!important}.routeArt svg{height:150px}
+  .app .punch{font-size:16px;padding:8px}
+  .freeDesk{grid-template-columns:1fr 42%;gap:6px;padding:6px}
+  .deskTop strong{font-size:22px}.deskTop button,.deskTabs button{font-size:14px;padding:5px;min-height:44px}
+  .freeDesk article{padding:8px}.freeDesk .fieldTake{font-size:16px;padding:5px}
+}
+@media(max-width:520px){.deskSlots{gap:4px;flex-wrap:wrap}.deskSlots button{width:44px}.deskTop{gap:4px}#flightKeys kbd{display:none}}
+@media(prefers-reduced-motion:reduce){.app *,.freeDesk,#pilotGuide{animation:none!important;transition:none!important}}
+
+body:not([data-page=home]) main.app{padding-bottom:48px}
+body:not([data-page=home]) .app>header{margin:0}
+#home #missions{bottom:58px;max-height:40vh;overflow:auto}
+#pass .node::before{display:none}
+#pass .routeLine .node .art{height:0;min-height:0;width:100%}

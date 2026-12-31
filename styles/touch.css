@@ -1,0 +1,334 @@
+#game.touch {
+  touch-action: none;
+}
+#pad {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#stick,
+#pad button,
+#game.touch #slots .fs {
+  pointer-events: auto;
+  touch-action: none;
+}
+#stick {
+  position: absolute;
+  bottom: 100px;
+  left: 18px;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: #0c254b66;
+  border: 2px solid #fffc;
+  display: grid;
+  place-items: center;
+}
+#stick i {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #ffffffb0;
+}
+#pad .actions,
+#pad .quick {
+  position: absolute;
+  display: flex;
+  gap: 6px;
+}
+#pad .actions {
+  bottom: 162px;
+  right: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, 60px);
+}
+#pad .quick {
+  top: 9px;
+  left: 10px;
+}
+#pad button {
+  background: #071d3bcd;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 7px;
+  border: 1px solid #fff7;
+  font-size: 16px;
+  font-weight: 800;
+  color: white;
+}
+#pad button:active {
+  background: #176e9d;
+}
+#pad .touchFire {
+  background: #ad3927;
+}
+#game.touch #storm,
+#game.touch #kf,
+#game.touch #stats,
+#game.touch .keys,
+#game.touch #compass,
+#game:not([data-mode='ground']) #pad .actions button:not(.touchJump),
+#game:has(#gm[style*='flex']) #pad,
+#game:has(#pause[style*='grid']) #pad {
+  display: none;
+}
+#game.touch #slots {
+  scale: 1;
+  right: 10px;
+  bottom: 12px;
+  gap: 4px;
+}
+#game.touch #slots .fs {
+  width: 46px;
+  height: 46px;
+}
+#game.touch .fs em {
+  display: none;
+}
+#game.touch #map,
+#game.touch #area {
+  scale: 0.54;
+}
+#game.touch #area {
+  top: 118px;
+}
+#game.touch #vit {
+  left: 9px;
+  bottom: 75px;
+  width: 165px;
+  scale: 0.8;
+  transform-origin: left bottom;
+}
+#game.touch #wep {
+  bottom: 70px;
+  right: 94px;
+  scale: 0.82;
+  transform-origin: right bottom;
+}
+#game.touch #tip {
+  font-size: 16px;
+  bottom: 33%;
+}
+#game.touch #stick {
+  bottom: 143px;
+}
+@media (max-height: 550px) {
+  #game.touch #vit {
+    bottom: 15px;
+  }
+  #game.touch #stick {
+    bottom: 82px;
+  }
+  #pad .actions {
+    display: flex;
+    right: 10px;
+    bottom: 125px;
+  }
+  #pad .actions button {
+    padding: 6px;
+  }
+  #game.touch #tip {
+    bottom: 45%;
+  }
+  #game.touch #area {
+    display: none;
+  }
+  #game.touch #ban {
+    top: 8px;
+    scale: 0.75;
+    transform-origin: top left;
+  }
+}
+@media (max-width: 620px) {
+  #game.touch #map {
+    right: 8px;
+    top: 10px;
+  }
+  #game.touch #area {
+    top: 109px;
+    right: 8px;
+  }
+  #game.touch #ban {
+    top: 145px;
+  }
+  #game.touch #tip {
+    bottom: 115px;
+  }
+  #game.touch .actions {
+    bottom: 151px;
+  }
+}
+
+#gm .return {
+  background: var(--mint);
+  color: var(--dusk);
+  font-weight: 800;
+  min-height: 44px;
+  padding: 0 14px;
+}
+#gm #bigmap {
+  height: min(calc(100dvh - 150px), calc(100vw - 650px));
+}
+@media (max-width: 1020px) {
+  #gm .gs,
+  #gm .lv,
+  #gm .gf {
+    display: none;
+  }
+  #gm .gt {
+    padding: 0 6px;
+    gap: 2px;
+  }
+  #gm .gtab {
+    padding: 6px 9px;
+    min-height: 44px;
+    font-size: 14px;
+  }
+  #gm .return {
+    margin-left: auto;
+    padding: 0 8px;
+  }
+  #gm .gp {
+    padding: 10px;
+  }
+  #gm .mp {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  #gm #bigmap {
+    order: -1;
+    height: min(calc(100dvh - 91px), calc(100vw - 30px));
+  }
+  #gm .iv,
+  #settings .split {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #gm .gd {
+    grid-template-columns: repeat(auto-fill, minmax(73px, 1fr));
+  }
+  #gm .mnu {
+    flex-wrap: wrap;
+  }
+  #gm .sr {
+    grid-template-columns: 1fr minmax(0, 32%) 55px;
+    padding: 10px;
+    gap: 8px;
+  }
+  #gm .sr input {
+    width: 100%;
+  }
+  #gm .sr button {
+    min-height: 44px;
+  }
+  #gm .pn {
+    max-width: 100%;
+  }
+  .page:not(#home) {
+    padding: 10px;
+  }
+  #settings .row {
+    flex-wrap: wrap;
+  }
+}
+@media (max-height: 485px) {
+  .playlist {
+    display: none;
+  }
+  #me {
+    inset: 0 18% 6%;
+  }
+  .season strong {
+    font-size: 44px;
+  }
+  .season span {
+    font-size: 14px;
+  }
+  .season small {
+    font-size: 11px;
+  }
+  #game.touch #tip {
+    left: 45%;
+    bottom: 64%;
+  }
+}
+@media (pointer: coarse) {
+  #sound,
+  nav button,
+  #practice {
+    min-height: 44px;
+  }
+  #gm .gf {
+    display: none;
+  }
+}
+#game #timber {
+  bottom: 108px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #0b1c37c9;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 15px;
+}
+#game #timber:empty {
+  display: none;
+}
+#timber strong {
+  color: #ffdc66;
+}
+#timber button {
+  font-size: 15px;
+  cursor: default;
+}
+#game #timber kbd {
+  font-size: 12px;
+  padding: 1px 4px;
+  min-width: auto;
+  margin-right: 4px;
+}
+#game.touch #timber {
+  left: 8px;
+  bottom: 9px;
+  gap: 6px;
+  font-size: 14px;
+  padding: 0 4px;
+}
+#game.touch #timber button {
+  pointer-events: auto;
+  min-width: 44px;
+  min-height: 44px;
+  touch-action: none;
+}
+#game.touch #timber kbd {
+  display: none;
+}
+@media (max-width: 620px) {
+  #game.touch #timber {
+    bottom: 63px;
+    font-size: 12px;
+  }
+  #game.touch #vit {
+    bottom: 106px;
+  }
+  #game.touch #stick {
+    bottom: 184px;
+  }
+  #game.touch #wep {
+    right: 12px;
+    bottom: 65px;
+  }
+  #game.touch #tip {
+    bottom: 151px;
+  }
+}
+@media (max-height: 550px) {
+  #game.touch #timber {
+    top: 52px;
+    bottom: auto;
+  }
+  #game.touch #vit {
+    bottom: 8px;
+  }
+}
