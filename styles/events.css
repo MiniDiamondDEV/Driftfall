@@ -75,7 +75,18 @@
 
 .pilotLock{background:#09265b;color:white;border:0;border-top:4px solid #52ffef;padding:32px;font:inherit}.pilotLock::backdrop{background:#00122ac9}.pilotLock h2{color:#ffe457}#pilotAccount:hover,#pilotAccount:focus-visible{outline:2px solid #56fff1}#pilotAccount:active{scale:.96}
 
-.guest :is(#eventHub,#lvl,#shards,#practice,#missions,.atlasLevel,[data-tab=locker],[data-tab=career],[data-tab=pass],[data-tab=shop],[data-tab=quests],[data-social=locker],[data-social=quests],[data-social=career],[data-category=Account],[data-flip=anonymous],.eventTab){display:none!important}
+.guest :is(#lvl,#shards,#practice,#missions,.atlasLevel,[data-tab=locker],[data-tab=career],[data-tab=pass],[data-tab=shop],[data-tab=quests],[data-social=locker],[data-social=quests],[data-social=career],[data-category=Account],[data-flip=anonymous],.eventTab){display:none!important}
 .pilotDot{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;margin-right:8px;color:white}
 .friends footer button,.dispatch button{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .friends footer kbd,.dispatch kbd{background:white;color:#081634;padding:3px 7px;border-radius:4px}
+
+body:is(.starting,.cinematic) .app :is(header,footer),body:has(#load,#story) .app :is(header,footer),.app[hidden],.guest .friendRank{display:none!important}
+#eventHub{background:linear-gradient(145deg,#8748fa,#263599);border-radius:5px;display:inline-grid;place-items:center;padding:0 5px}
+#eventHub img{filter:drop-shadow(0 3px 2px #091a5f);transition:transform .16s}
+#eventHub:hover img{transform:rotate(-9deg) scale(1.08)}
+#pilotAccount,.friends a{background:linear-gradient(105deg,#13509b,#183670);border:1px solid #599dd8;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 15px;color:#fff;text-decoration:none;font:inherit;font-weight:800;transition:background .16s,transform .16s}
+.friends a{margin:0 16px 10px}
+#pilotAccount:hover,.friends a:hover,.friends a:focus-visible{background:#53ffeb;color:#061b41}
+.friends a:active{transform:scale(.96)}
+#activeCount{font:inherit;font-size:13px;color:#a5f8ff;white-space:nowrap}
+@media(max-width:1100px){#activeCount{display:none}}

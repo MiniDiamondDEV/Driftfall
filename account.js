@@ -1,8 +1,8 @@
 const find=s=>document.querySelector(s),form=find('form'),fields=form.elements,msg=find('#msg');
-let action;
+let action,googleReady=false;
 const google=find('#google');
 function pending(value){
-  for(const button of document.querySelectorAll('button'))button.disabled=value;
+  for(const button of document.querySelectorAll('button'))button.disabled=value||(button===google&&!googleReady);
   form.setAttribute('aria-busy',String(value));
 }
 async function finishLogin(token){
@@ -45,7 +45,8 @@ form.onsubmit=async e=>{
   e.preventDefault();
   const name=fields.alias.value,password=fields.password.value,email=fields.email.value.trim();
   if(action==='join'&&!/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[^\w\s]).{8,20}$/.test(password))return msg.textContent='Check the password requirements.';
-  const captcha=action==='rename'?'':window.grecaptcha?.getResponse?.();
+  let captcha='';
+  try{if(action!=='rename')captcha=window.grecaptcha?.getResponse?.()}catch{return msg.textContent='Verification is loading. Try again in a moment.'}
   if(action!=='rename'&&!captcha)return msg.textContent='Complete the robot check.';
   if(action==='rename'&&!confirm('Use '+name+' as your pilot name?'))return;
   if(action==='delete'&&!confirm('Permanently erase your Driftfall profile?'))return;
@@ -55,6 +56,7 @@ form.onsubmit=async e=>{
     if(action==='delete')return pilotAPI.logout();
     if(action==='rename')return location.replace('index.html');
     if(r.token)return finishLogin(r.token);
+    if(action==='join')select('login');
     msg.textContent=r.message;
   }catch(err){msg.textContent=err.message}
   finally{pending(false);fields.password.value='';window.grecaptcha?.reset?.()}
@@ -63,11 +65,13 @@ select('login');
 if(pilotAPI.token){
   find('nav').style.display='none';find('section').hidden=false;find('#back').textContent='Return to game';
   select('rename');
+  form.hidden=true;
   pilotAPI.load().then(()=>{
+    form.hidden=false;
     if(pilotAPI.name&&location.search==='?continue=1')return location.replace('index.html');
     fields.alias.value=pilotAPI.name||'';
     if(!pilotAPI.name)find('#title').textContent='CHOOSE A PILOT NAME';
-  }).catch(err=>msg.textContent=err.message+' Sign out to retry.');
+  }).catch(err=>msg.textContent=err.message+' Reload to retry or sign out to continue as guest.');
 }
 
 if(location.hostname==='minidiamonddev.github.io'){
@@ -80,9 +84,9 @@ if(location.hostname==='minidiamonddev.github.io'){
    sdk('app').then(()=>sdk('auth')).then(()=>{
      firebase.initializeApp({apiKey:'AIzaSyBrMZ_E8mThJezaRIIf3AgQjgnvG7duCEE',projectId:'minidiamond-34d40',authDomain:'minidiamond-34d40.firebaseapp.com'});
      return firebase.auth().setPersistence(firebase.auth.Auth.Persistence.NONE);
-   }).then(()=>google.disabled=false).catch(()=>{google.textContent='Google unavailable';google.disabled=true});
+   }).then(()=>{googleReady=true;if(form.getAttribute("aria-busy")!=="true")google.disabled=false}).catch(()=>{google.textContent='Google unavailable';google.disabled=true});
  }
- const script=document.createElement('script');script.src='https://www.google.com/recaptcha/api.js';document.head.append(script);
+ const script=document.createElement('script');script.src='https://www.google.com/recaptcha/api.js';script.onerror=()=>msg.textContent='Verification failed to load. Check your connection and reload.';document.head.append(script);
 }else{
  form.hidden=true;find('nav').style.display='none';
  msg.textContent='Online accounts require the hosted game. Local play supports Guest Battle Royale.';

@@ -4,7 +4,7 @@ const pilotAPI=(()=>{
   async function call(action,data={}){
     let r;try{r=await fetch('https://us-central1-minidiamond-34d40.cloudfunctions.net/driftfall',{
       method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(token||'')},
-      body:JSON.stringify({action,...data}),signal:AbortSignal.timeout(25000)});
+      body:JSON.stringify({action,...data}),keepalive:action==='save'&&new Blob([data.state]).size<58000,signal:AbortSignal.timeout(25000)});
     }catch(e){
       throw Error(!navigator.onLine?'You are offline. Reconnect to use your account.':e.name==='TimeoutError'?'Account service timed out. Try again.':'Account service unavailable. Try again later or play as a guest.');
     }
