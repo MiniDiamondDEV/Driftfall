@@ -6,7 +6,7 @@ http.createServer((req,res)=>{
   const url=new URL(req.url,'http://localhost'),q=url.searchParams,now=Date.now();
   if(url.pathname.startsWith('/api/'))return station(req,res);
   const file=url.pathname==='/'?'index.html':url.pathname.slice(1);
-  if(file.startsWith('dev/')||!/^(dev\/(?:(?:season-stock|kit-data|flight-lab)\.js|(?:bolt|pulse|salvo|dome)\.wav)|index\.html|account\.(?:html|js)|favicon\.svg|(assets|styles|vendor|src|art|game)\/[\w./-]+)$/.test(file)||file.includes('..'))return send(404,{});
+  if(file.startsWith('dev/')||!/^(dev\/(?:(?:season-stock|kit-data|flight-lab)\.js|(?:bolt|pulse|salvo|dome)\.wav)|index\.html|moderation\.(?:html|js)|account\.(?:html|js)|favicon\.svg|(assets|styles|vendor|src|art|game)\/[\w./-]+)$/.test(file)||file.includes('..'))return send(404,{});
   fs.readFile(path.join(__dirname,'..',file),(err,data)=>{
     if(err)return send(404,{});
     res.setHeader('Content-Type',types[file.split('.').pop()]||'application/octet-stream');res.end(data);

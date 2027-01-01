@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Driftfall · Pilot control</title><link rel="icon" href="favicon.svg">
+<style>
+@font-face{font-family:Pilot;src:url(assets/fonts/barlowcondensed2.ttf)}
+body{margin:0;background:radial-gradient(ellipse at top right,#255bae,transparent 70%),#071839;min-height:100dvh;color:white;font:20px Pilot,system-ui}
+[hidden]{display:none!important}main{width:min(960px,92vw);margin:auto;padding:6vh 0}
+header,article,footer{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,footer{justify-content:space-between}
+h1{font:italic 900 clamp(32px,6vw,62px)/1 Pilot,system-ui;margin:12px 0 22px;text-shadow:0 4px #07163a}
+small,a{color:#80fff1}
+article{border-left:4px solid var(--accent,#65f8bc);background:#071839cf;padding:16px;margin-bottom:8px}
+article[data-status=inactive]{--accent:#9daeca}article[data-status=banned]{--accent:#ff818c}article[data-status=suspended]{--accent:#ffce63}
+article div{flex:1;min-width:170px;overflow-wrap:anywhere}article small{display:block;color:#aec8e7}strong{color:var(--accent,#65f8bc)}
+button,select,input,a{font:inherit;min-height:44px;box-sizing:border-box;background:#103668;border:1px solid #4372af;color:white;padding:8px;transition:.15s}
+button{cursor:pointer;background:#45efdb;color:#061839;border:none;font-weight:800;padding-inline:16px;transform:skewX(-5deg)}
+button:hover,a:hover,select:hover,input:hover{filter:brightness(1.2)}:focus-visible{outline:3px solid #ffda42}button:active,a:active{scale:.96}button:disabled{opacity:.45;cursor:default}input{width:74px}
+</style><main><header><small>DRIFTFALL　/　OWNER ACCESS</small><a href="account.html">← Account</a></header>
+<h1>PILOT CONTROL</h1><p id="notice" role="status">Checking owner access…</p>
+<section></section><footer hidden><button id="first">First page</button><button id="more">Next pilots →</button></footer></main>
+<script src="src/pilot-api.js"></script><script src="moderation.js"></script></html>

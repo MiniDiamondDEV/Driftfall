@@ -90,3 +90,32 @@ body:is(.starting,.cinematic) .app :is(header,footer),body:has(#load,#story) .ap
 .friends a:active{transform:scale(.96)}
 #activeCount{font:inherit;font-size:13px;color:#a5f8ff;white-space:nowrap}
 @media(max-width:1100px){#activeCount{display:none}}
+.eventSheet{width:min(1050px,96vw);padding:clamp(14px,2.5vw,30px);overflow:auto}
+.eventSheet section{scrollbar-width:thin;scrollbar-color:#63f5e1 #071a40;overscroll-behavior:contain;scrollbar-gutter:stable}
+.eventSheet section::-webkit-scrollbar{width:5px}
+.eventSheet section::-webkit-scrollbar-thumb{background:#50decf;border-radius:8px}
+.eventSheet article{grid-template-columns:1fr 2.35fr 1.65fr 1.15fr;min-height:94px;padding:10px 18px;margin:6px 10px 6px 0;clip-path:polygon(0 0,100% 0,99% 100%,0 100%);animation:weekEnter .24s ease-out calc(var(--order,0)*30ms) backwards}
+.eventSheet article.future{opacity:.73}
+.eventSheet article.past{border-color:#ff656e;background:linear-gradient(100deg,#873550,#331e50);opacity:.75}
+.eventSheet article.live{border-color:#73ff94;background:linear-gradient(110deg,#087461,#06434e);box-shadow:inset 0 -2px #42fdb294}
+.weekDate{font-variant-numeric:tabular-nums;white-space:nowrap}
+.weekDate em{display:block;font:italic 900 46px/.98 var(--display);color:#c3eaff80}
+.live .weekDate em,.live .weekPrize{color:#abff94}
+.past .weekDate em{color:#ff9b9e}
+.weekTrack{margin-top:7px;height:8px;background:#051a38;transform:skewX(-11deg);position:relative}
+.weekTrack div{height:100%;background:#69ffbb}
+.weekTrack:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#12345b calc(10% - 2px) 10%)}
+.weekPrize,.dropTiles span{display:flex;align-items:center;gap:4px}
+.weekPrize{justify-content:flex-end;font-size:18px;color:#ffea75;text-align:right}
+.weekPrize img,.dropTiles df-model{width:54px;height:54px;flex:none;filter:drop-shadow(0 3px 3px #001839)}
+.dropTiles canvas{width:100%;height:100%}
+.dropTiles span{animation:weekEnter .44s ease-out;background:#001e4059;padding:2px 5px;margin:2px;font-size:15px}
+.eventSheet footer{display:flex;justify-content:center;gap:7px;margin-top:12px}
+.eventSheet button{transform:skewX(-6deg);min-height:44px;background:#124484;color:white;border-bottom:3px solid #09295e;padding:6px 15px;text-transform:uppercase}
+.eventSheet .weekNow,.eventSheet .weekClose{background:#50f5e2;color:#071f42}
+.eventSheet kbd{font:800 13px system-ui;background:white;color:#11244b;padding:3px 6px;border-radius:4px;box-shadow:0 2px #0007;margin-left:6px}
+.eventSheet.depart article{animation:weekExit .17s ease-in forwards}
+@keyframes weekEnter{from{translate:26px 0;opacity:0}}
+@keyframes weekExit{to{translate:-30px 0;opacity:0}}
+@media(max-width:740px){.eventSheet article{grid-template-columns:1fr 2fr;padding:10px;gap:6px}.weekPrize{justify-content:start}.eventSheet button{padding:5px 9px}.weekPrize img{width:42px;height:42px}.eventSheet section{max-height:51dvh}}
+@media(prefers-reduced-motion:reduce){.eventSheet article,.eventSheet.depart article,.dropTiles span{animation:none}}
