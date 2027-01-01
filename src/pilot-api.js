@@ -2,9 +2,13 @@ const pilotAPI=(()=>{
   let token=null,profile,queue=Promise.resolve(),failed=false;
   try{token=sessionStorage.getItem('dfSession')}catch{}
   async function call(action,data={}){
-    const r=await fetch('https://us-central1-minidiamond-34d40.cloudfunctions.net/driftfall',{
+    let r;try{r=await fetch('https://us-central1-minidiamond-34d40.cloudfunctions.net/driftfall',{
       method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(token||'')},
-      body:JSON.stringify({action,...data}),keepalive:action==='save',signal:AbortSignal.timeout(10000)});
+      body:JSON.stringify({action,...data}),signal:AbortSignal.timeout(25000)});
+    }catch(e){
+      throw Error(!navigator.onLine?'You are offline. Reconnect to use your account.':e.name==='TimeoutError'?'Account service timed out. Try again.':'Account service unavailable. Try again later or play as a guest.');
+    }
+    if(!r.headers.get('content-type')?.includes('application/json'))throw Error('Account service unavailable. Please try again later.');
     const result=await r.json();
     if(!r.ok)throw Error(result.error);
     return result;
